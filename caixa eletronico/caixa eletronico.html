@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caixa Eletrônico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="caixa.css">
+</head>
+
+<body>
+
+  <main class="caixa">
+
+    <header class="caixa__topo">
+      <span class="caixa__marca">Caixa Eletrônico</span>
+      <span class="caixa__luz" aria-hidden="true"></span>
+    </header>
+
+    <!-- ================= TELA ================= -->
+    <section class="tela" aria-label="Tela do caixa">
+
+      <!-- Saldo (use hidden / removeAttribute('hidden') para mostrar na opção 1 e após saque/depósito) -->
+      <p class="saldo" id="blocoSaldo" hidden>
+        <span class="saldo__rotulo">Saldo atual</span>
+        <span class="saldo__valor">R$ <span id="saldo">1000</span></span>
+      </p>
+
+      <!-- Menu: data-opcao = 1, 2 ou 3 (equivale à variável "opcao") -->
+      <div class="menu" id="telaMenu">
+        <h1 class="tela__titulo">Escolha uma opção</h1>
+
+        <button type="button" class="opcao" data-opcao="1">
+          <span class="opcao__numero">1</span>
+          <span class="opcao__texto">Consultar saldo</span>
+        </button>
+
+        <button type="button" class="opcao" data-opcao="2">
+          <span class="opcao__numero">2</span>
+          <span class="opcao__texto">Sacar dinheiro</span>
+        </button>
+
+        <button type="button" class="opcao" data-opcao="3">
+          <span class="opcao__numero">3</span>
+          <span class="opcao__texto">Depositar dinheiro</span>
+        </button>
+      </div>
+
+      <!-- Entrada do valor (equivale à variável "valor"). Fica escondida até escolher saque ou depósito -->
+      <div class="entrada" id="telaValor" hidden>
+        <label class="tela__titulo" for="valor" id="tituloValor">Quanto gostaria de sacar?</label>
+
+        <div class="campo">
+          <span class="campo__moeda">R$</span>
+          <input type="number" id="valor" class="campo__input" min="0" step="any" inputmode="decimal" placeholder="0" autocomplete="off">
+        </div>
+
+        <div class="entrada__acoes">
+          <button type="button" class="botao botao--secundario" id="cancelar">Voltar</button>
+          <button type="button" class="botao botao--principal" id="confirmar">Confirmar</button>
+        </div>
+      </div>
+
+      <!-- Mensagens: data-tipo = "sucesso", "erro" ou "info" -->
+      <p class="mensagem" id="mensagem" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <!-- ================= TECLADO ================= -->
+    <section class="painel" aria-label="Teclado numérico">
+      <div class="teclado">
+        <button type="button" class="tecla" data-tecla="1">1</button>
+        <button type="button" class="tecla" data-tecla="2">2</button>
+        <button type="button" class="tecla" data-tecla="3">3</button>
+        <button type="button" class="tecla" data-tecla="4">4</button>
+        <button type="button" class="tecla" data-tecla="5">5</button>
+        <button type="button" class="tecla" data-tecla="6">6</button>
+        <button type="button" class="tecla" data-tecla="7">7</button>
+        <button type="button" class="tecla" data-tecla="8">8</button>
+        <button type="button" class="tecla" data-tecla="9">9</button>
+        <button type="button" class="tecla tecla--limpar" data-tecla="limpar" aria-label="Limpar">C</button>
+        <button type="button" class="tecla" data-tecla="0">0</button>
+        <button type="button" class="tecla tecla--apagar" data-tecla="apagar" aria-label="Apagar último dígito">⌫</button>
+      </div>
+    </section>
+
+    <!-- ================= DETALHES DA MÁQUINA ================= -->
+    <footer class="gavetas" aria-hidden="true">
+      <div class="fenda fenda--cartao"><span>Cartão</span></div>
+      <div class="fenda fenda--dinheiro"><span>Dinheiro</span></div>
+    </footer>
+
+  </main>
+
+<script src="caixaeletr.js"></script>
+</body>
+</html>
